@@ -1,0 +1,107 @@
+/* profile detail */
+.profile-detail {
+    flex-shrink: 0;
+    margin-top: 23px;
+    text-align: center;
+}
+
+.profile-detail .avatar {
+    display: block;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+}
+
+.profile-detail h1 {
+    margin-top: 9px;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+}
+
+.profile-detail p {
+    margin-top: 4px;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--muted);
+}
+
+.under-user {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.under-user span:nth-child(2) {
+    margin-right: 16px;
+}
+
+/* tabs */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 130px;
+    flex-shrink: 0;
+    margin-top: 50px;
+}
+
+.tab {
+    padding: 0 14px 5px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    font: 18px sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+}
+
+/* grid gambar */
+.grid-pic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 45px 18px;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 1054px;
+    margin: 25px auto 0;
+}
+
+.pic-thumb {
+    position: relative;
+    aspect-ratio: 250 / 158;
+    border-radius: 17px;
+    overflow: hidden;
+    background: var(--gray);
+}
+
+.pic-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-edit {
+    position: absolute;
+    left: 11px;
+    bottom: 11px;
+    width: 55px;
+    height: 27px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gray);
+    font: 700 11px sans-serif;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.pic-caption {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+}

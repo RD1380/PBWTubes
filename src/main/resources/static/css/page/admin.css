@@ -1,0 +1,224 @@
+/* top */
+.search {
+    margin-top: 40px;
+    width: 50%;
+}
+
+/* sidebar */
+.sidebar .nav-tag img {
+    display: block;
+    width: 40px;
+    height: 30px;
+}
+
+/* table */
+.table {
+    margin-top: 28px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 16px 20px;
+    font-size: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-table thead th {
+    background: var(--gray);
+    font-weight: 600;
+}
+
+.sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 16px; 
+    font-weight: 600; 
+    color: var(--ink);
+}
+
+.sort img {
+    display: block;
+    width: 9px;
+    height: 15px;
+}
+
+/* overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+.overlay.show {
+    display: flex;
+}
+
+.overlay-container {
+    width: 420px;
+    padding: 28px;
+    border-radius: 16px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.overlay-container h2 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.overlay-container p {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn-delete {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.btn-delete img {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.btn-cancel,
+.btn-confirm {
+    height: 44px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    font: 600 16px sans-serif;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: var(--gray);
+    color: var(--ink);
+}
+
+.btn-confirm {
+    background: var(--coral);
+    color: #fff;
+}
+
+/* halaman tag */
+
+/* tambah tag */
+.add-tag {
+    margin-top: 35px;
+}
+
+.add-tag h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.add-tag-form {
+    display: flex;
+    gap: 20px;
+}
+
+.add-tag-form .input {
+    flex: 1;
+}
+
+.add-tag-form .input input {
+    height: 48px;
+    font-size: 16px;
+}
+
+.add-tag-form .btn {
+    width: 150px;
+    border: 0;
+    flex-shrink: 0;
+    height: 48px;
+    font-size: 16px;
+}
+
+/* layout 2 kolom */
+.tags-layout {
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 30px;
+    margin-top: 40px;
+    align-items: start;
+}
+
+.tags-main .search {
+    width: 100%;
+    margin-top: 0;
+}
+
+/* panel statistik */
+.tag-stats {
+    padding: 36px 40px;
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    min-height: 600px;
+}
+
+.tag-stats h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.tag-stats p {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--muted);
+}
+
+/* chart bar horizontal sederhana */
+.chart {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 36px;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.chart-bar {
+    height: 14px;
+    border-radius: 99px;
+    background: var(--coral);
+}

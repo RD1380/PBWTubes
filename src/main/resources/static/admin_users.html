@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-User</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/page/admin.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <div class="container-content">
+        <aside class="sidebar">
+            <img src="img/snapi-logo-icon.png" alt="logo-icon">
+
+            <a class="nav" href="admin_users.html">
+                <img src="img/avatar-selected.png" alt="avatar-icon">
+            </a>
+            <a class="nav-tag" href="admin_tags.html">
+                <img src="img/tag-unselected.png" alt="tag-icon">
+            </a>
+        </aside>
+
+        <div class="content">
+            <header class="top">
+                <h1>Manajemen Pengguna</h1>
+            </header>
+
+            <div class="search">
+                <img src="img/search-icon.png" alt="search">
+                <input type="text" placeholder="Cari username atau nama lengkap">
+            </div>
+
+            <div class="table">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>
+                                <button class="sort">
+                                    <span>Username</span>
+                                    <img src="img/sort-icon.png" alt="sort-icon">
+                                </button>
+                            </th>
+                            <th>
+                                <button class="sort">
+                                    <span>Nama Lengkap</span>
+                                    <img src="img/sort-icon.png" alt="sort-icon">
+                                </button>
+                            </th>
+                            <th>Jumlah Gambar</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>username</td>
+                            <td>Nama Lengkap</td>
+                            <td>0</td>
+                            <td>
+                                <button type="button" class="btn-delete">
+                                    <img src="img/trash-icon.png" alt="trash-icon">
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination"></div>
+        </div>
+
+        <div class="overlay" id="delete">
+            <div class="overlay-container">
+                <h2>Hapus pengguna ini?</h2>
+                <p>Semua gambar yang diunggah pengguna ini juga akan ikut terhapus. Tindakan ini tidak bisa dibatalkan.
+                </p>
+                <div class="actions">
+                    <button type="button" class="btn-cancel" id="cancel-delete">Batal</button>
+                    <button type="button" class="btn-confirm" id="confirm-delete">Ya, Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

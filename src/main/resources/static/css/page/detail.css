@@ -1,0 +1,220 @@
+/* layout */
+.detail {
+    flex-shrink: 0;
+    margin-top: 28px;
+}
+
+.avatar-link img {
+    display: block;
+    width: 50px;
+    height: 50px;
+}
+
+/* kartu detail */
+.detail-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 380fr 320fr;
+    gap: 10px;
+    padding: 41px 8px 40px 17px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+}
+
+.btn-back {
+    position: absolute;
+    top: 6px;
+    left: 9px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 57px;
+    height: 48px;
+    border-radius: 6px;
+    background: var(--gray);
+}
+
+.btn-back img {
+    display: block;
+    width: 26px;
+}
+
+/* gambar utama */
+.detail-pic {
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.detail-pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* info */
+.detail-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-top {
+    padding: 14px 17px 20px 20px;
+}
+
+.detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.detail-actions img {
+    display: block;
+    width: 35px;
+}
+
+.btn-heart {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.detail-caption {
+    margin-top: 12px;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 32px;
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+    margin-top: 34px;
+}
+
+.tag {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--gray);
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 21px;
+}
+
+.author img {
+    display: block;
+    width: 40px;
+    height: 40px;
+}
+
+.author-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.author-date {
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+}
+
+.desc-title {
+    margin-top: 11px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+}
+
+.desc-text {
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 22px;
+}
+
+/* komentar */
+.comments {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+}
+
+.comments-title {
+    padding: 6px 17px 0 21px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+}
+
+.comment-list {
+    flex: 1;
+    padding: 10px 17px 10px 20px;
+    list-style: none;
+}
+
+.comment-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 17px 27px 10px;
+}
+
+.comment-form img {
+    display: block;
+    width: 40px;
+    height: 40px;
+}
+
+.comment-form input {
+    flex: 1;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font: 400 14px sans-serif;
+    color: var(--ink);
+}
+
+.comment-form input:focus {
+    outline: 2px solid var(--coral);
+}
+
+.btn-send {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gray);
+    font: 700 16px sans-serif;
+    cursor: pointer;
+}
+
+/* gambar lainnya */
+.related {
+    margin-top: 47px;
+}
+
+.related .pic-thumb {
+    aspect-ratio: 369 / 234;
+    border-radius: 21px;
+    background: #CFE3F1;
+}
+
+.related .pic-caption {
+    margin-bottom: 28px;
+}

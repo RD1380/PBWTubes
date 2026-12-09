@@ -1,0 +1,164 @@
+/* top */
+.avatar-link img {
+    display: block;
+    width: 50px;
+    height: 50px;
+}
+
+/* kartu form */
+.upload-card {
+    flex-shrink: 0;
+    margin-top: 53px;
+    padding: 38px 41px 19px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: #fff;
+}
+
+.field {
+    display: block;
+    margin-top: 27px;
+}
+
+.field:first-child {
+    margin-top: 0;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 9px;
+    font: 500 18px/26px sans-serif;
+    color: var(--ink);
+}
+
+/* area unggah gambar */
+.dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 27px 0 25px;
+    border: 2px dashed var(--border);
+    border-radius: 24px;
+}
+
+.dropzone > img {
+    display: block;
+    width: 88px;
+    height: 64px;
+}
+
+.dropzone-title {
+    margin-top: 10px;
+    font: 700 20px/28px sans-serif;
+}
+
+.btn-file {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 44px;
+    margin-top: 10px;
+    border-radius: 22px;
+    background: var(--ink);
+    font: 700 16px sans-serif;
+    color: #fff;
+    cursor: pointer;
+}
+
+.dropzone-hint {
+    margin-top: 11px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--muted);
+}
+
+/* deskripsi */
+.field textarea {
+    display: block;
+    width: 100%;
+    height: 120px;
+    padding: 18px 28px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--gray);
+    font: 400 18px/26px sans-serif;
+    color: var(--ink);
+    resize: none;
+}
+
+.field textarea::placeholder {
+    color: var(--muted);
+}
+
+.field textarea:focus {
+    outline: 2px solid var(--coral);
+}
+
+.char-count {
+    display: block;
+    margin-top: 9px;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: right;
+    color: var(--muted);
+}
+
+/* tag */
+.field-tags {
+    margin-top: 24px;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-chip {
+    cursor: pointer;
+}
+
+.tag-chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tag-chip span {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--gray);
+    font: 400 16px sans-serif;
+    color: var(--ink);
+}
+
+.tag-chip input:checked + span {
+    background: var(--muted);
+    color: #fff;
+}
+
+.tag-chip input:focus-visible + span {
+    outline: 2px solid var(--coral);
+}
+
+/* tombol */
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.actions .btn-primary {
+    width: 160px;
+}
+
+.btn-cancel {
+    width: 140px;
+    background: var(--gray);
+    color: var(--ink);
+    border: 0;
+}

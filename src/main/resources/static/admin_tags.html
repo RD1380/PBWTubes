@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-Tag</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/page/admin.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <div class="container-content">
+        <aside class="sidebar">
+            <img src="img/snapi-logo-icon.png" alt="logo-icon">
+
+            <a class="nav" href="admin_users.html">
+                <img src="img/avatar-unselected.png" alt="avatar-icon">
+            </a>
+            <a class="nav-tag" href="admin_tags.html">
+                <img src="img/tag-icon-selected.png" alt="tag-icon">
+            </a>
+        </aside>
+
+        <div class="content">
+            <header class="top">
+                <h1>Manajemen Tag</h1>
+            </header>
+
+            <section class="add-tag">
+                <h3>Tambah tag baru</h3>
+                <form class="add-tag-form">
+                    <div class="input">
+                        <input type="text" placeholder="Nama tag">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tambah</button>
+                </form>
+            </section>
+
+            <div class="tags-layout">
+                <div class="tags-main">
+                    <div class="search">
+                        <img src="img/search-icon.png" alt="search">
+                        <input type="text" placeholder="Cari tag">
+                    </div>
+
+                    <div class="table">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <button class="sort">
+                                            <span>Tag</span>
+                                            <img src="img/sort-icon.png" alt="sort-icon">
+                                        </button>
+                                    </th>
+                                    <th>
+                                        <button class="sort">
+                                            <span>Dipakai</span>
+                                            <img src="img/sort-icon.png" alt="sort-icon">
+                                        </button>
+                                    </th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>tag</td>
+                                    <td>0</td>
+                                    <td>
+                                        <button type="button" class="btn-delete">
+                                            <img src="img/trash-icon.png" alt="trash-icon">
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination"></div>
+                </div>
+
+                <div class="tag-stats">
+                    <h2>Statistik Penggunaan Tag</h2>
+                    <p>Jumlah gambar per tag</p>
+                    <div class="chart"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="delete">
+            <div class="overlay-container">
+                <h2>Hapus tag ini?</h2>
+                <p>Tag akan dilepas dari semua gambar yang memakainya. Tindakan ini tidak bisa dibatalkan.</p>
+                <div class="actions">
+                    <button type="button" class="btn-cancel" id="cancel-delete">Batal</button>
+                    <button type="button" class="btn-confirm" id="confirm-delete">Ya, Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

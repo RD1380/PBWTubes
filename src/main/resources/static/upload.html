@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/page/upload.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <div class="container-content">
+        <aside class="sidebar">
+            <img src="img/snapi-logo-icon.png" alt="logo-icon">
+
+            <a class="nav" href="feeds.html">
+                <img src="img/pic-unselected.png" alt="pic-icon">
+            </a>
+            <a class="nav" href="upload.html">
+                <img src="img/upload-selected.png" alt="upload-icon">
+            </a>
+        </aside>
+
+        <div class="content">
+            <header class="top">
+                <h1>Unggah Gambar Baru</h1>
+
+                <a class="avatar-link" href="profile.html">
+                    <img src="img/profile-icon.png" alt="profile-icon">
+                </a>
+            </header>
+
+            <form class="upload-card">
+                <div class="field">
+                    <p class="field-label">Gambar*</p>
+                    <div class="dropzone">
+                        <img src="img/image-placeholder.png" alt="image-placeholder">
+                        <p class="dropzone-title">Pilih gambar</p>
+                        <label class="btn-file">
+                            Pilih File
+                            <input type="file" name="file" accept="image/png, image/jpeg" hidden>
+                        </label>
+                        <p class="dropzone-hint">JPG/PNG, maksimal 2 MB</p>
+                    </div>
+                </div>
+
+                <label class="field">
+                    <span class="field-label">Deskripsi* (maks. 120 karakter)</span>
+                    <textarea name="caption" maxlength="120" placeholder="Tuliskan deskripsi gambar di sini..."></textarea>
+                    <span class="char-count">0/120</span>
+                </label>
+
+                <div class="field field-tags">
+                    <p class="field-label">Tag* (pilih satu atau lebih)</p>
+                    <div class="tag-list">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <a class="btn btn-cancel" href="upload.html">Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

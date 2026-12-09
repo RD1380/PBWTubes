@@ -200,25 +200,3 @@
     font-size: 16px;
     color: var(--muted);
 }
-
-/* chart bar horizontal sederhana */
-.chart {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 28px;
-}
-
-.chart-row {
-    display: grid;
-    grid-template-columns: 90px 1fr 36px;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-}
-
-.chart-bar {
-    height: 14px;
-    border-radius: 99px;
-    background: var(--coral);
-}

@@ -33,7 +33,9 @@ body {
     border: 0;
     border-radius: 99px;
     background: var(--gray);
-    font: 400 18px sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    font-family: sans-serif;
     color: var(--ink);
 }
 
@@ -42,7 +44,9 @@ body {
 }
 
 .input input:focus {
-    outline: 2px solid var(--coral);
+    outline-width: 2px;
+    outline-style: solid;
+    outline-color: var(--coral);
 }
 
 /* button */
@@ -93,7 +97,7 @@ body {
     border-right: 2px solid var(--line);
 }
 
-.sidebar > img {
+.sidebar>img {
     display: block;
     width: 50px;
     height: 50px;
@@ -118,6 +122,12 @@ body {
     font-size: 32px;
     font-weight: 700;
     line-height: 40px;
+}
+
+.avatar-link img {
+    display: block;
+    width: 50px;
+    height: 50px;
 }
 
 /* search */

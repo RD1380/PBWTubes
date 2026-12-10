@@ -3,17 +3,12 @@
     width: 90%;
 }
 
-.avatar-link img {
-    display: block;
-    width: 50px;
-    height: 50px;
-}
-
 /* grid gambar */
 .grid-pic {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 45px 18px;
+    row-gap: 45px;
+    column-gap: 18px;
     flex-shrink: 0;
     margin-top: 28px;
 }
@@ -23,7 +18,7 @@
     aspect-ratio: 250 / 158;
     border-radius: 17px;
     overflow: hidden;
-    background: var(--gray);
+    background-color: var(--gray);
 }
 
 .pic-link {
@@ -43,8 +38,11 @@
 .pic-thumb::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.28);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.28);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.15s;

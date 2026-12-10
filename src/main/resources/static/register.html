@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -13,11 +13,13 @@
 <body>
     <div id="container">
         <h2>Buat akun baru</h2>
-        <form class="input">
+        <form class="input" method="post" th:action="@{/register}">
             <input type="email" name="email" placeholder="Email" required>
             <input type="text" name="fullname" placeholder="Nama panjang" required>
             <input type="text" name="username" placeholder="Username" required>
             <input type="password" name="password" placeholder="Password" required>
+
+            <p class="error-text" th:if="${error}" th:text="${error}"></p>
 
             <p class="helper-text">Dengan mendaftar, Anda menyetujui Ketentuan serta Kebijakan Privasi kami.</p>
 
@@ -26,7 +28,7 @@
 
         <div class="divider">atau</div>
 
-        <a class="btn btn-outline" href="login.html">Sudah punya akun?</a>
+        <a class="btn btn-outline" th:href="@{/login}">Sudah punya akun?</a>
     </div>
 </body>
 

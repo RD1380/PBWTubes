@@ -27,6 +27,12 @@ form.input {
     gap: 12px;
 }
 
+.error-text {
+    text-align: center;
+    font-size: 14px;
+    color: #D93025;
+}
+
 /* misc */
 .helper-text {
     text-align: center;
@@ -50,5 +56,5 @@ form.input {
     content: '';
     flex: 1;
     height: 1px;
-    background: var(--line);
+    background-color: var(--line);
 }

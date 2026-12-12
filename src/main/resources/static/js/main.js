@@ -11,6 +11,24 @@ document.querySelectorAll('.pic-thumb').forEach((thumb) => {
 //like
 const btnHeart = document.querySelector('.btn-heart');
 
+//overlay
+const overlay = document.getElementById('delete');
+
+if (overlay) {
+    const deleteId = document.getElementById('delete-id');
+
+    document.querySelectorAll('.btn-delete').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            deleteId.value = btn.dataset.id;
+            overlay.classList.add('show');
+        });
+    });
+
+    document.getElementById('cancel-delete').addEventListener('click', () => {
+        overlay.classList.remove('show');
+    });
+}
+
 //upload
 const caption = document.querySelector('textarea[name="caption"]');
 const counter = document.querySelector('.char-count');

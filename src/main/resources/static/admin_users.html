@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -28,60 +28,70 @@
                 <h1>Manajemen Pengguna</h1>
             </header>
 
-            <div class="search">
-                <img src="img/search-icon.png" alt="search">
-                <input type="text" placeholder="Cari username atau nama lengkap">
-            </div>
+            <form method="get" th:action="@{/admin/users}">
+                <button type="submit" name="sort" th:value="${sort}" hidden></button>
 
-            <div class="table">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>
-                                <button class="sort">
-                                    <span>Username</span>
-                                    <img src="img/sort-icon.png" alt="sort-icon">
-                                </button>
-                            </th>
-                            <th>
-                                <button class="sort">
-                                    <span>Nama Lengkap</span>
-                                    <img src="img/sort-icon.png" alt="sort-icon">
-                                </button>
-                            </th>
-                            <th>Jumlah Gambar</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>username</td>
-                            <td>Nama Lengkap</td>
-                            <td>0</td>
-                            <td>
-                                <button type="button" class="btn-delete">
-                                    <img src="img/trash-icon.png" alt="trash-icon">
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                <div class="search">
+                    <img src="img/search-icon.png" alt="search">
+                    <input type="text" name="search" placeholder="Cari username atau nama lengkap" th:value="${search}">
+                </div>
 
-            <div class="pagination"></div>
+                <div class="table">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>
+                                    <button type="submit" name="sort" class="sort"
+                                        th:value="${sort == 'username_asc'} ? 'username_desc' : 'username_asc'">
+                                        <span>Username</span>
+                                        <img src="img/sort-icon.png" alt="sort-icon">
+                                    </button>
+                                </th>
+                                <th>
+                                    <button type="submit" name="sort" class="sort"
+                                        th:value="${sort == 'fullname_asc'} ? 'fullname_desc' : 'fullname_asc'">
+                                        <span>Nama Lengkap</span>
+                                        <img src="img/sort-icon.png" alt="sort-icon">
+                                    </button>
+                                </th>
+                                <th>Jumlah Gambar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="user, stat : ${users}">
+                                <td th:text="${stat.count}">1</td>
+                                <td th:text="${user.username}">username</td>
+                                <td th:text="${user.fullname}">Nama Lengkap</td>
+                                <td th:text="${user.imageCount}">0</td>
+                                <td>
+                                    <button type="button" class="btn-delete" th:data-id="${user.id}">
+                                        <img src="img/trash-icon.png" alt="trash-icon">
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination" th:if="${totalPages > 1}">
+                    <a th:if="${page > 1}" th:href="@{/admin/users(page=${page - 1})}">‹</a>
+
+                    <a th:if="${page < totalPages}" th:href="@{/admin/users(page=${page + 1})}">›</a>
+                </div>
+            </form>
         </div>
 
         <div class="overlay" id="delete">
             <div class="overlay-container">
                 <h2>Hapus pengguna ini?</h2>
-                <p>Semua gambar yang diunggah pengguna ini juga akan ikut terhapus. Tindakan ini tidak bisa dibatalkan.
-                </p>
-                <div class="actions">
+                <p>Akun dan semua gambar milik pengguna ini akan dihapus. Tindakan ini tidak bisa dibatalkan.</p>
+                <form method="post" th:action="@{/admin/users/delete}" class="actions">
+                    <input type="hidden" name="id" id="delete-id">
                     <button type="button" class="btn-cancel" id="cancel-delete">Batal</button>
-                    <button type="button" class="btn-confirm" id="confirm-delete">Ya, Hapus</button>
-                </div>
+                    <button type="submit" class="btn-confirm" id="confirm-delete">Ya, Hapus</button>
+                </form>
             </div>
         </div>
     </div>

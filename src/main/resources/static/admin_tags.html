@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -30,19 +30,23 @@
 
             <section class="add-tag">
                 <h3>Tambah tag baru</h3>
-                <form class="add-tag-form">
+                <form class="add-tag-form" method="post" th:action="@{/admin/tags}">
                     <div class="input">
-                        <input type="text" placeholder="Nama tag">
+                        <input type="text" name="name" placeholder="Nama tag" th:value="${tagName}" required>
                     </div>
                     <button type="submit" class="btn btn-primary">Tambah</button>
                 </form>
+
+                <!-- kalo udah ada tag nya -->
+                <p class="error-text" th:if="${error}" th:text="${error}"></p>
             </section>
 
             <div class="tags-layout">
-                <div class="tags-main">
+                <form class="tags-main" method="get" th:action="@{/admin/tags}">
+                    <button type="submit" name="sort" th:value="${sort}" hidden></button>
                     <div class="search">
                         <img src="img/search-icon.png" alt="search">
-                        <input type="text" placeholder="Cari tag">
+                        <input type="text" name="search" placeholder="Cari tag" th:value="${search}">
                     </div>
 
                     <div class="table">
@@ -50,13 +54,15 @@
                             <thead>
                                 <tr>
                                     <th>
-                                        <button class="sort">
+                                        <button type="submit" name="sort" class="sort"
+                                            th:value="${sort == 'name_asc'} ? 'name_desc' : 'name_asc'">
                                             <span>Tag</span>
                                             <img src="img/sort-icon.png" alt="sort-icon">
                                         </button>
                                     </th>
                                     <th>
-                                        <button class="sort">
+                                        <button type="submit" name="sort" class="sort"
+                                            th:value="${sort == 'used_desc'} ? 'used_asc' : 'used_desc'">
                                             <span>Dipakai</span>
                                             <img src="img/sort-icon.png" alt="sort-icon">
                                         </button>
@@ -65,11 +71,11 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>tag</td>
-                                    <td>0</td>
+                                <tr th:each="tag : ${tags}">
+                                    <td th:text="${tag.name}">tag</td>
+                                    <td th:text="${tag.count}">0</td>
                                     <td>
-                                        <button type="button" class="btn-delete">
+                                        <button type="button" class="btn-delete" th:data-id="${tag.id}">
                                             <img src="img/trash-icon.png" alt="trash-icon">
                                         </button>
                                     </td>
@@ -78,8 +84,12 @@
                         </table>
                     </div>
 
-                    <div class="pagination"></div>
-                </div>
+                    <div class="pagination" th:if="${totalPages > 1}">
+                        <a th:if="${page > 1}" th:href="@{/admin/tags(page=${page - 1})}">‹</a>
+
+                        <a th:if="${page < totalPages}" th:href="@{/admin/tags(page=${page + 1})}">›</a>
+                    </div>
+                </form>
 
                 <div class="tag-stats">
                     <h2>Statistik Penggunaan Tag</h2>
@@ -93,10 +103,11 @@
             <div class="overlay-container">
                 <h2>Hapus tag ini?</h2>
                 <p>Tag akan dilepas dari semua gambar yang memakainya. Tindakan ini tidak bisa dibatalkan.</p>
-                <div class="actions">
+                <form method="post" th:action="@{/admin/tags/delete}" class="actions">
+                    <input type="hidden" name="id" id="delete-id">
                     <button type="button" class="btn-cancel" id="cancel-delete">Batal</button>
-                    <button type="button" class="btn-confirm" id="confirm-delete">Ya, Hapus</button>
-                </div>
+                    <button type="submit" class="btn-confirm" id="confirm-delete">Ya, Hapus</button>
+                </form>
             </div>
         </div>
     </div>

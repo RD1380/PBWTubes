@@ -34,7 +34,6 @@
     object-fit: cover;
 }
 
-/* efek hover (class .hover ditambah lewat js): layar gelap + tombol like */
 .pic-thumb::after {
     content: "";
     position: absolute;

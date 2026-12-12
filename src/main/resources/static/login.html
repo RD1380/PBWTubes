@@ -14,7 +14,7 @@
     <div id="container">
         <h2>Log-in</h2>
         <form class="input" method="post" th:action="@{/login}">
-            <input type="text" name="enmail/username" placeholder="Email atau username" required>
+            <input type="text" name="username" placeholder="Email atau username" required>
             <input type="password" name="password" placeholder="Password" required>
 
             <p class="error-text" th:if="${error}" th:text="${error}"></p>

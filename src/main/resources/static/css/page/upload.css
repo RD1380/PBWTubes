@@ -139,6 +139,12 @@
     outline: 2px solid var(--coral);
 }
 
+.error-text {
+    text-align: center;
+    font-size: 14px;
+    color: #D93025;
+}
+
 /* tombol */
 .actions {
     display: flex;

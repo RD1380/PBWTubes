@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="css/page/upload.css">
     <script src="js/main.js" defer></script>
 </head>
+
 <body>
     <div class="container-content">
         <aside class="sidebar">
@@ -30,7 +32,7 @@
                 </a>
             </header>
 
-            <form class="upload-card">
+            <form class="upload-card" method="post" th:action="@{/upload}">
                 <div class="field">
                     <p class="field-label">Gambar*</p>
                     <div class="dropzone">
@@ -38,7 +40,7 @@
                         <p class="dropzone-title">Pilih gambar</p>
                         <label class="btn-file">
                             Pilih File
-                            <input type="file" name="file" accept="image/png, image/jpeg" hidden>
+                            <input type="file" name="file" accept="image/png, image/jpg" hidden>
                         </label>
                         <p class="dropzone-hint">JPG/PNG, maksimal 2 MB</p>
                     </div>
@@ -46,15 +48,22 @@
 
                 <label class="field">
                     <span class="field-label">Deskripsi* (maks. 120 karakter)</span>
-                    <textarea name="caption" maxlength="120" placeholder="Tuliskan deskripsi gambar di sini..."></textarea>
+                    <textarea name="caption" maxlength="120" placeholder="Tuliskan deskripsi gambar di sini..."
+                        th:text="${caption}" required></textarea>
                     <span class="char-count">0/120</span>
                 </label>
 
                 <div class="field field-tags">
                     <p class="field-label">Tag* (pilih satu atau lebih)</p>
                     <div class="tag-list">
+                        <label class="tag-chip" th:each="tag : ${tags}">
+                            <input type="checkbox" name="tags" th:value="${tag.id}">
+                            <span th:text="${tag.name}">alam</span>
+                        </label>
                     </div>
                 </div>
+
+                <p class="error-text" th:if="${error}" th:text="${error}"></p>
 
                 <div class="actions">
                     <button type="submit" class="btn btn-primary">Simpan</button>
@@ -64,4 +73,5 @@
         </div>
     </div>
 </body>
+
 </html>

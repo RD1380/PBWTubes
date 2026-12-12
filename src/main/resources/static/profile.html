@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="css/page/profile.css">
     <script src="js/main.js" defer></script>
 </head>
+
 <body>
     <div class="container-content">
         <aside class="sidebar">
@@ -27,28 +29,43 @@
             </header>
 
             <div class="profile-detail">
-                <img class="avatar" src="img/profile-icon.png" alt="profile-icon">
-                <h1 id="username"></h1>
-                <p id="@user"></p>
+                <img class="avatar" th:src="@{/img/profile-icon.png}" alt="profile-icon">
+                <h1 th:text="${user.fullname}">Nama Lengkap</h1>
+                <p th:text="${user.username}">@username</p>
                 <div class="under-user">
-                    <span class="under-user-detail"></span>
-                    <span class="under-user-detail">gambar diunggah</span>
-                    <span class="under-user-detail"></span>
-                    <span class="under-user-detail">gambar disukai</span>
+                    <span th:text="${uploadedCount}">0</span>
+                    <span>gambar diunggah</span>
+                    <span th:text="${savedCount}">0</span>
+                    <span>gambar disimpan</span>
                 </div>
             </div>
 
-            <div class="tabs">
-                <button type="button" class="tab active">Diunggah</button>
-                <button type="button" class="tab">Disukai</button>
-            </div>
+            <form class="tabs" method="get" th:action="@{/profile}">
+                <button type="submit" name="tab" value="uploaded" class="tab"
+                    th:classappend="${tab == 'uploaded'} ? 'active'">Diunggah</button>
+                <button type="submit" name="tab" value="saved" class="tab"
+                    th:classappend="${tab == 'saved'} ? 'active'">Disimpan</button>
+            </form>
 
             <div class="grid-pic">
-
+                <div th:each="image : ${images}">
+                    <div class="pic-thumb">
+                        <a class="pic-link" th:href="@{/images/{id}(id=${image.id})}">
+                            <img th:src="${image.url}" th:alt="${image.caption}">
+                        </a>
+                        <a class="btn-edit" th:if="${tab == 'uploaded'}"
+                            th:href="@{/images/{id}/edit(id=${image.id})}">Edit</a>
+                    </div>
+                    <p class="pic-caption" th:text="${image.caption}">caption</p>
+                </div>
             </div>
 
-            <div class="pagination"></div>
+            <div class="pagination" th:if="${totalPages > 1}">
+                <a th:if="${page > 1}" th:href="@{/profile(page=${page - 1})}">‹</a>
+                <a th:if="${page < totalPages}" th:href="@{/profile(page=${page + 1})}">›</a>
+            </div>
         </div>
     </div>
 </body>
+
 </html>

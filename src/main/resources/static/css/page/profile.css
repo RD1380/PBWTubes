@@ -105,3 +105,16 @@
     font-size: 14px;
     line-height: 20px;
 }
+
+.pic-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.btn-edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}

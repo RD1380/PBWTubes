@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/page/feeds.css">
+    <link rel="stylesheet" href="css/page/detail.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <div class="container-content">
+        <aside class="sidebar">
+            <img src="img/snapi-logo-icon.png" alt="logo-icon">
+
+            <a class="nav" href="feeds.html">
+                <img src="img/pic-selected.png" alt="pic-icon">
+            </a>
+            <a class="nav" href="upload.html">
+                <img src="img/upload-unselected.png" alt="upload-icon">
+            </a>
+        </aside>
+
+        <div class="content">
+            <header class="top feeds-top">
+                <form class="search" method="get" th:action="@{/feeds}">
+                    <img src="img/search-icon.png" alt="search">
+                    <input type="text" name="search" placeholder="Search" th:value="${search}">
+                </form>
+
+                <a class="avatar-link" href="profile.html">
+                    <img src="img/profile-icon.png" alt="profile-icon">
+                </a>
+            </header>
+
+            <div class="detail">
+                <div class="detail-card">
+                    <a class="btn-back" href="feeds.html">
+                        <img src="img/back-icon.png" alt="back">
+                    </a>
+
+                    <div class="detail-pic">
+                        <img th:src="${image.url}" th:alt="${image.caption}">
+                    </div>
+
+                    <div class="detail-info">
+                        <div class="detail-top">
+                            <h2 class="detail-caption" th:text="${image.caption}"></h2>
+
+                            <div class="author">
+                                <img th:src="@{/img/profile-icon.png}" src="img/profile-icon.png" alt="profile-icon">
+                                <div>
+                                    <p class="author-name" th:text="${image.authorName}">Nama</p>
+                                    <p class="author-date" th:text="${image.createdAt}">tanggal</p>
+                                </div>
+                            </div>
+
+                            <h3 class="desc-title">Deskripsi</h3>
+                            <p class="desc-text" th:text="${image.description}"></p>
+
+                            <div class="tags">
+                                <a class="tag" th:each="tag : ${image.tags}" th:text="${tag.name}">tag</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

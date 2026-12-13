@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-Tag</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/page/admin.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/chartAdmin.js" defer></script>
+</head>
+
+<body>
+    <div class="container-content">
+        <aside class="sidebar">
+            <img src="img/snapi-logo-icon.png" alt="logo-icon">
+
+            <a class="nav" href="admin_users.html">
+                <img src="img/avatar-unselected.png" alt="avatar-icon">
+            </a>
+            <a class="nav-tag" href="admin_tags.html">
+                <img src="img/tag-icon-selected.png" alt="tag-icon">
+            </a>
+        </aside>
+
+        <div class="content">
+            <header class="top">
+                <h1>Manajemen Tag</h1>
+            </header>
+
+            <section class="add-tag">
+                <h3>Tambah tag baru</h3>
+                <form class="add-tag-form" method="post" th:action="@{/admin/tags}">
+                    <div class="input">
+                        <input type="text" name="name" placeholder="Nama tag" th:value="${tagName}" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tambah</button>
+                </form>
+
+                <!-- kalo udah ada tag nya -->
+                <p class="error-text" th:if="${error}" th:text="${error}"></p>
+            </section>
+
+            <div class="tags-layout">
+                <form class="tags-main" method="get" th:action="@{/admin/tags}">
+                    <button type="submit" name="sort" th:value="${sort}" hidden></button>
+                    <div class="search">
+                        <img src="img/search-icon.png" alt="search">
+                        <input type="text" name="search" placeholder="Cari tag" th:value="${search}">
+                    </div>
+
+                    <div class="table">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <button type="submit" name="sort" class="sort"
+                                            th:value="${sort == 'name_asc'} ? 'name_desc' : 'name_asc'">
+                                            <span>Tag</span>
+                                            <img src="img/sort-icon.png" alt="sort-icon">
+                                        </button>
+                                    </th>
+                                    <th>
+                                        <button type="submit" name="sort" class="sort"
+                                            th:value="${sort == 'used_desc'} ? 'used_asc' : 'used_desc'">
+                                            <span>Dipakai</span>
+                                            <img src="img/sort-icon.png" alt="sort-icon">
+                                        </button>
+                                    </th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="tag : ${tags}">
+                                    <td th:text="${tag.name}">tag</td>
+                                    <td th:text="${tag.count}">0</td>
+                                    <td>
+                                        <button type="button" class="btn-delete" th:data-id="${tag.id}">
+                                            <img src="img/trash-icon.png" alt="trash-icon">
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination" th:if="${totalPages > 1}">
+                        <a th:if="${page > 1}" th:href="@{/admin/tags(page=${page - 1})}">‹</a>
+
+                        <a th:if="${page < totalPages}" th:href="@{/admin/tags(page=${page + 1})}">›</a>
+                    </div>
+                </form>
+
+                <div class="tag-stats">
+                    <h2>Statistik Penggunaan Tag</h2>
+                    <p>Jumlah gambar per tag</p>
+                    <div class="chart">
+                        <svg id="chart-slices" viewBox="0 0 200 200" width="398" height="450">
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="delete">
+            <div class="overlay-container">
+                <h2>Hapus tag ini?</h2>
+                <p>Tag akan dilepas dari semua gambar yang memakainya. Tindakan ini tidak bisa dibatalkan.</p>
+                <form method="post" th:action="@{/admin/tags/delete}" class="actions">
+                    <input type="hidden" name="id" id="delete-id">
+                    <button type="button" class="btn-cancel" id="cancel-delete">Batal</button>
+                    <button type="submit" class="btn-confirm" id="confirm-delete">Ya, Hapus</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

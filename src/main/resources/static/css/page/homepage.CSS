@@ -1,0 +1,240 @@
+/* Override dari style.css agar fleksibel penuh mengikuti ukuran window */
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    width: 100%;
+    min-width: 0 !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Header / Navbar */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.4vw 3.5vw;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+}
+
+.navbar .logo img {
+    display: block;
+    height: clamp(38px, 3.6vw, 72px);
+    width: auto;
+    object-fit: contain;
+}
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+}
+
+.btn-auth {
+    height: clamp(38px, 3.2vw, 64px);
+    padding: 0 clamp(20px, 2.2vw, 44px);
+    border: 0;
+    border-radius: 999px;
+    font: 700 clamp(14px, 1.15vw, 22px) sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.btn-auth:hover {
+    opacity: 0.88;
+}
+
+.btn-login {
+    background: var(--gray);
+    color: var(--ink);
+}
+
+.btn-signup {
+    background: var(--coral);
+    color: #fff;
+}
+
+/* Container Utama */
+.main-wrapper {
+    width: 100%;
+    padding: 1.8vw 3.5vw 3.5vw;
+}
+
+/* Hero Carousel */
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    height: clamp(300px, 33vw, 680px);
+    border-radius: clamp(14px, 1.4vw, 28px);
+    overflow: hidden;
+    background: #d5e3ef;
+}
+
+/* Overlay gelap tipis agar teks putih terbaca jelas */
+.hero-carousel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.08) 65%, rgba(0, 0, 0, 0.15) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Gambar Carousel bertumpuk dengan transisi fade + zoom */
+.placeholderImg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.03);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+}
+
+.placeholderImg.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Badge 1 / 4 */
+.slide-badge {
+    position: absolute;
+    top: 1.5vw;
+    right: 1.8vw;
+    background: rgba(65, 70, 75, 0.78);
+    color: #fff;
+    font-size: clamp(11px, 0.95vw, 18px);
+    font-weight: 600;
+    padding: 0.45vw 1.4vw;
+    border-radius: 999px;
+    z-index: 2;
+}
+
+/* Tombol Panah Kiri & Kanan */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(32px, 2.8vw, 56px);
+    height: clamp(32px, 2.8vw, 56px);
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--muted);
+    font-size: clamp(14px, 1.1vw, 22px);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    z-index: 2;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-arrow:hover {
+    background: #fff;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.nav-arrow:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.nav-arrow.prev {
+    left: 1.5vw;
+}
+
+.nav-arrow.next {
+    right: 1.5vw;
+}
+
+/* Teks & Tombol di dalam Hero */
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 6vw;
+    right: 6vw;
+    transform: translateY(-50%);
+    max-width: 55%;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: clamp(22px, 2.9vw, 56px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.7vw;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.hero-content p {
+    font-size: clamp(13px, 1.25vw, 24px);
+    color: #fff;
+    margin-bottom: 1.8vw;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.btn-jelajah {
+    display: inline-flex;
+    height: clamp(38px, 3.3vw, 66px);
+    padding: 0 clamp(22px, 2.6vw, 52px);
+    font-size: clamp(13px, 1.15vw, 22px);
+}
+
+/* Dots Carousel Bawah */
+.carousel-dots {
+    position: absolute;
+    bottom: 1.3vw;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+    z-index: 2;
+}
+
+.dot {
+    width: clamp(8px, 0.75vw, 14px);
+    height: clamp(8px, 0.75vw, 14px);
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, width 0.25s ease;
+}
+
+.dot:hover {
+    transform: scale(1.2);
+}
+
+.dot.active {
+    width: clamp(18px, 1.6vw, 28px);
+    border-radius: 999px;
+    background: #fff;
+    border-color: #fff;
+}
+
+/* Kotak About Us */
+.about-us {
+    width: 100%;
+    margin-top: 1.6vw;
+    min-height: clamp(240px, 27vw, 540px);
+    padding: 2vw 2.4vw;
+    border: 1px solid var(--border);
+    border-radius: clamp(12px, 1.2vw, 24px);
+    background: #fff;
+}
+
+.about-us h2 {
+    font-size: clamp(18px, 1.75vw, 34px);
+    font-weight: 500;
+    color: var(--ink);
+}

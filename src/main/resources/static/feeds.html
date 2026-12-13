@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feeds</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/page/feeds.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <div class="container-content">
+        <aside class="sidebar">
+            <img src="img/snapi-logo-icon.png" alt="logo-icon">
+
+            <a class="nav" href="feeds.html">
+                <img src="img/pic-selected.png" alt="pic-icon">
+            </a>
+            <a class="nav" href="upload.html">
+                <img src="img/upload-unselected.png" alt="upload-icon">
+            </a>
+        </aside>
+
+        <div class="content">
+            <header class="top feeds-top">
+                <form class="search" method="get" th:action="@{/feeds}">
+                    <img th:src="@{/img/search-icon.png}" alt="search">
+                    <input type="text" name="search" placeholder="Search" th:value="${search}">
+                </form>
+
+                <a class="avatar-link" href="profile.html">
+                    <img src="img/profile-icon.png" alt="profile-icon">
+                </a>
+            </header>
+
+            <div class="grid-pic">
+                <div th:each="image : ${images}">
+                    <div class="pic-thumb">
+                        <a class="pic-link" th:href="@{/images/{id}(id=${image.id})}" href="detail.html">
+                            <img th:src="${image.url}" src="img/nama-gambar-contoh.jpg" th:alt="${image.caption}" alt="preview">
+                        </a>
+                    </div>
+                    <p class="pic-caption" th:text="${image.caption}">caption</p>
+                </div>
+            </div>
+
+            <div class="pagination" th:if="${totalPages > 1}">
+                <a th:if="${page > 1}" th:href="@{/feeds(page=${page - 1})}">‹</a>
+                <a th:if="${page < totalPages}" th:href="@{/feeds(page=${page + 1})}">›</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

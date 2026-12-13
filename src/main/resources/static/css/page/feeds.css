@@ -1,0 +1,58 @@
+/* top */
+.feeds-top .search {
+    width: 90%;
+}
+
+/* grid gambar */
+.grid-pic {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 45px;
+    column-gap: 18px;
+    flex-shrink: 0;
+    margin-top: 28px;
+}
+
+.pic-thumb {
+    position: relative;
+    aspect-ratio: 250 / 158;
+    border-radius: 17px;
+    overflow: hidden;
+    background-color: var(--gray);
+}
+
+.pic-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pic-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pic-thumb::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+}
+
+.pic-thumb:hover::after {
+    opacity: 1;
+}
+
+.pic-caption {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+}

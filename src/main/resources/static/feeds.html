@@ -38,17 +38,9 @@
             <div class="grid-pic">
                 <div th:each="image : ${images}">
                     <div class="pic-thumb">
-                        <a class="pic-link" th:href="@{/images/{id}(id=${image.id})}">
-                            <img th:src="${image.url}" th:alt="${image.caption}">
+                        <a class="pic-link" th:href="@{/images/{id}(id=${image.id})}" href="detail.html">
+                            <img th:src="${image.url}" src="img/nama-gambar-contoh.jpg" th:alt="${image.caption}" alt="preview">
                         </a>
-
-                        <form method="post" th:action="@{/like}">
-                            <input type="hidden" name="imageId" th:value="${image.id}">
-                            <button type="submit" class="btn-like">
-                                <img th:src="${image.liked} ? @{/img/heart-selected.png} : @{/img/heart-icon.png}"
-                                    alt="like">
-                            </button>
-                        </form>
                     </div>
                     <p class="pic-caption" th:text="${image.caption}">caption</p>
                 </div>

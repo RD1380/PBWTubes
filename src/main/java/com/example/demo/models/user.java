@@ -1,6 +1,6 @@
 package com.example.demo.models;
 
-public class user{
+public class User{
     
     private final String idUser;
     private final String email;
@@ -10,7 +10,7 @@ public class user{
     private final String role;
 
 
-    public user(String idUser, String email, String username, 
+    public User(String idUser, String email, String username, 
                 String fullName, String password, String role){
         
         this.idUser = idUser;

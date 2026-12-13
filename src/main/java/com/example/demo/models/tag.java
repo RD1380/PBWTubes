@@ -1,11 +1,11 @@
 package com.example.demo.models;
 
-public class tag{
+public class Tag{
 
     private final String idTag;
     private final String tagName;
 
-    public tag(String idTag, String tagName){
+    public Tag(String idTag, String tagName){
         this.idTag = idTag;
         this.tagName = tagName;
     }

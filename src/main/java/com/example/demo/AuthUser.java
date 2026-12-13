@@ -2,22 +2,20 @@ package com.example.demo;
 
 public class AuthUser {
 
-    public static String idUser;
-    public static String email;
-    public static String username;
-    public static String fullname;
-    public static String role;
+    private final String idUser;
+    private final String email;
+    private final String username;
+    private final String fullname;
+    private final String role;
 
-    public static void setAuthUser(String idUser, String email, 
-                            String username, String fullname, String role){
-        
-        AuthUser.idUser = idUser;
-        AuthUser.email = email;
-        AuthUser.username = username;
-        AuthUser.fullname = fullname;
-        AuthUser.role = role;
+    public AuthUser(String idUser, String email, String username, String fullname, String role) {
+        this.idUser = idUser;
+        this.email = email;
+        this.username = username;
+        this.fullname = fullname;
+        this.role = role;
     }
-
+    
     public String getId(){ return idUser; }
     public String getEmail(){ return email; }
     public String getUsername(){ return username; }

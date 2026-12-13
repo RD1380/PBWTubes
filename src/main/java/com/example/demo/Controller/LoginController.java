@@ -1,51 +1,42 @@
-package com.example.demo.controller;
-import com.example.demo.AuthUser;
-import com.example.demo.service.AuthService;
-import jakarta.servlet.http.HttpSession;
+package com.example.demo.Controller;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.example.demo.AuthUser;
+import com.example.demo.service.AuthService;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class LoginController {
-
     public static final String SESSIONKEY = "loggedInUser";
-
     @Autowired
     private AuthService authService;
 
-    // ============================================================
-    // Login and Logout
-
     @GetMapping("/login")
-    public String loginPage(@RequestParam(value = "error", required = false) String error,
-                            HttpSession session, Model model) {
+    public String loginPage(@RequestParam(value = "error", required = false) String error, HttpSession session, Model model) {
         AuthUser currentUser = (AuthUser) session.getAttribute(SESSIONKEY);
-
         if (currentUser != null) {
             return arahkanSesuaiRole(currentUser);
         }
         if (error != null) {
-            model.addAttribute("loginError", "Email atau password salah.");
+            model.addAttribute("error", "Email/username atau password salah.");
         }
-        return "auth/login";
+        return "login";
     }
 
     @PostMapping("/login")
-    public String loginProcess(@RequestParam(value = "email", defaultValue = "") String email,
-                               @RequestParam(value = "password", defaultValue = "") String password,
-                               HttpSession session) {
-        String emailInput = email.trim().toLowerCase();
-
+    public String loginProcess(@RequestParam(value = "username", defaultValue = "") String username,
+                               @RequestParam(value = "password", defaultValue = "") String password, HttpSession session) {
         AuthUser user = null;
         try {
-            user = authService.authentication(emailInput, password);
-        } catch (IllegalArgumentException ignored) {
-        }
+            user = authService.authentication(username.trim(), password);
+        } catch (IllegalArgumentException ignored) {}
 
         if (user != null) {
             session.setAttribute(SESSIONKEY, user);
@@ -59,46 +50,28 @@ public class LoginController {
         session.invalidate();
         return "redirect:/login";
     }
-
-    // =======================================================
-    // Registrasi
-
     @GetMapping("/register")
     public String registerPage() {
-        return "auth/register";
+        return "register";
     }
 
     @PostMapping("/register")
-    public String registerProcess(@RequestParam String nama,
-                                  @RequestParam String email,
-                                  @RequestParam String password,
-                                  @RequestParam String confirmPassword,
-                                  RedirectAttributes redirectAttributes,
-                                  Model model) {
-        String cleanEmail = email.trim().toLowerCase();
-
-        if (!password.equals(confirmPassword)) {
-            model.addAttribute("regisError", "Konfirmasi password tidak cocok.");
-            return "auth/register";
+    public String registerProcess(@RequestParam(value = "email", defaultValue = "") String email,
+                                  @RequestParam(value = "fullname", defaultValue = "") String fullname,
+                                  @RequestParam(value = "username", defaultValue = "") String username,
+                                  @RequestParam(value = "password", defaultValue = "") String password, Model model) {
+        String error = authService.registerUser(fullname.trim(), email.trim().toLowerCase(), username.trim(), password);
+        if (error != null) {
+            model.addAttribute("error", error);
+            return "register";
         }
-
-        boolean sukses = authService.registerUserBaru(nama.trim(), cleanEmail, password);
-        if (!sukses) {
-            model.addAttribute("regisError", "Email sudah terdaftar.");
-            return "auth/register";
-        }
-
-        redirectAttributes.addFlashAttribute("pesanSukses", "Registrasi berhasil, silakan login.");
         return "redirect:/login";
     }
 
-    // =============================================================
     private String arahkanSesuaiRole(AuthUser user) {
-        String role = user.getRole().toLowerCase();
-        return switch (role) {
-            case "admin" -> "redirect:/admin/dashboard";
-            case "user" -> "redirect:/user/dashboard";
-            default -> "redirect:/login";
-        };
+        if ("admin".equalsIgnoreCase(user.getRole())) {
+            return "redirect:/admin/users";
+        }
+        return "redirect:/feeds";
     }
 }

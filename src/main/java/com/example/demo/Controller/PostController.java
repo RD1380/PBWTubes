@@ -1,4 +1,4 @@
-package com.example.demo.controller;
+package com.example.demo.Controller;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -25,25 +25,20 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 @RequestMapping("/posts")
 public class PostController {
-
     @Autowired
     private PostService postService;
-
     @Autowired
     private TagService tagService;
 
-    // Daftar gambar milik sendiri
     @GetMapping("/my-posts")
     public String myPosts(HttpSession session, Model model) {
         AuthUser currentUser = (AuthUser) session.getAttribute(LoginController.SESSIONKEY);
         List<Post> myPosts = postService.getPostsByUser(currentUser.getId());
-
         model.addAttribute("currentUser", currentUser);
         model.addAttribute("posts", myPosts);
         return "posts/my-posts";
     }
 
-    // Form unggah gambar baru
     @GetMapping("/create")
     public String createPostForm(HttpSession session, Model model) {
         AuthUser currentUser = (AuthUser) session.getAttribute(LoginController.SESSIONKEY);
@@ -52,13 +47,10 @@ public class PostController {
         return "posts/create";
     }
 
-    // Proses unggah gambar baru
     @PostMapping("/create")
     public String createPostProcess(@RequestParam("file") MultipartFile file,
                                     @RequestParam(value = "description", defaultValue = "") String description,
-                                    @RequestParam(value = "tagIds", required = false) List<String> tagIds,
-                                    HttpSession session,
-                                    RedirectAttributes redirectAttributes) {
+                                    @RequestParam(value = "tagIds", required = false) List<String> tagIds, HttpSession session, RedirectAttributes redirectAttributes) {
         AuthUser currentUser = (AuthUser) session.getAttribute(LoginController.SESSIONKEY);
         try {
             postService.createPost(currentUser, file, description.trim(), tagIds);
@@ -70,24 +62,15 @@ public class PostController {
         }
     }
 
-    // Form edit postingan milik sendiri
     @GetMapping("/edit/{id}")
-    public String editPostForm(@PathVariable("id") String idPost,
-                               HttpSession session,
-                               Model model,
-                               RedirectAttributes redirectAttributes) {
+    public String editPostForm(@PathVariable("id") String idPost, HttpSession session, Model model, RedirectAttributes redirectAttributes) {
         AuthUser currentUser = (AuthUser) session.getAttribute(LoginController.SESSIONKEY);
         Optional<Post> postOpt = postService.findById(idPost);
-
         if (postOpt.isEmpty() || !postOpt.get().getIdUser().equals(currentUser.getId())) {
             redirectAttributes.addFlashAttribute("pesanError", "Postingan tidak ditemukan atau akses ditolak.");
             return "redirect:/posts/my-posts";
         }
-
-        List<String> selectedTagIds = tagService.getTagsByPostId(idPost)
-                .stream()
-                .map(Tag::getId)
-                .collect(Collectors.toList());
+        List<String> selectedTagIds = tagService.getTagsByPostId(idPost).stream().map(Tag::getId).collect(Collectors.toList());
 
         model.addAttribute("currentUser", currentUser);
         model.addAttribute("post", postOpt.get());
@@ -96,13 +79,10 @@ public class PostController {
         return "posts/edit";
     }
 
-    // Proses simpan edit postingan milik sendiri
     @PostMapping("/edit/{id}")
     public String editPostProcess(@PathVariable("id") String idPost,
                                   @RequestParam(value = "description", defaultValue = "") String description,
-                                  @RequestParam(value = "tagIds", required = false) List<String> tagIds,
-                                  HttpSession session,
-                                  RedirectAttributes redirectAttributes) {
+                                  @RequestParam(value = "tagIds", required = false) List<String> tagIds, HttpSession session, RedirectAttributes redirectAttributes) {
         AuthUser currentUser = (AuthUser) session.getAttribute(LoginController.SESSIONKEY);
         try {
             postService.updatePost(idPost, currentUser, description.trim(), tagIds);
@@ -114,11 +94,8 @@ public class PostController {
         }
     }
 
-    // Hapus postingan milik sendiri
     @PostMapping("/delete/{id}")
-    public String deletePost(@PathVariable("id") String idPost,
-                             HttpSession session,
-                             RedirectAttributes redirectAttributes) {
+    public String deletePost(@PathVariable("id") String idPost, HttpSession session, RedirectAttributes redirectAttributes) {
         AuthUser currentUser = (AuthUser) session.getAttribute(LoginController.SESSIONKEY);
         try {
             postService.deletePost(idPost, currentUser);

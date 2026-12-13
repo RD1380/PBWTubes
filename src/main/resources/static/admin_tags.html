@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/page/admin.css">
     <script src="js/main.js" defer></script>
+    <script src="js/chartAdmin.js" defer></script>
 </head>
 
 <body>
@@ -94,7 +95,10 @@
                 <div class="tag-stats">
                     <h2>Statistik Penggunaan Tag</h2>
                     <p>Jumlah gambar per tag</p>
-                    <div class="chart"></div>
+                    <div class="chart">
+                        <svg id="chart-slices" viewBox="0 0 200 200" width="398" height="450">
+                        </svg>
+                    </div>
                 </div>
             </div>
         </div>

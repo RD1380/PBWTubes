@@ -33,9 +33,11 @@ if (overlay) {
 const caption = document.querySelector('textarea[name="caption"]');
 const counter = document.querySelector('.char-count');
 
-function updateCount() {
-    counter.textContent = caption.value.length + '/120';
-}
+if (caption && counter) {
+    function updateCount() {
+        counter.textContent = caption.value.length + '/120';
+    }
 
-caption.addEventListener('input', updateCount);
-updateCount();
+    caption.addEventListener('input', updateCount);
+    updateCount();
+}

@@ -9,30 +9,24 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-
     @Autowired
     private AuthInterceptor authInterceptor;
-
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // Memetakan URL /uploads/** ke folder fisik uploads/ di root proyek
+        // Memetakan URL /uploads/** ke folder fisik uploads/ di root
         String uploadPath = Paths.get("uploads").toAbsolutePath().toUri().toString();
-        registry.addResourceHandler("/uploads/**")
-                .addResourceLocations(uploadPath);
+        registry.addResourceHandler("/uploads/**").addResourceLocations(uploadPath);
     }
-
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(authInterceptor)
-                .addPathPatterns("/admin/**", "/user/**", "/posts/**")
-                .excludePathPatterns(
-                        "/login",
-                        "/register",
-                        "/logout",
-                        "/uploads/**",
-                        "/css/**",
-                        "/js/**",
-                        "/images/**"
-                );
+        registry.addInterceptor(authInterceptor).addPathPatterns("/admin/**", "/user/**", "/posts/**").excludePathPatterns(
+            "/login",
+            "/register",
+            "/logout",
+            "/uploads/**",
+            "/css/**",
+            "/js/**",
+            "/images/**"
+        );
     }
 }

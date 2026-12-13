@@ -71,15 +71,4 @@ function renderPieChart(data) {
   });
 }
 
-const dummyData = [
-  { nama: "alam", value: 12 },
-  { nama: "kuliner", value: 8 },
-  { nama: "kucing", value: 5 },
-  { nama: "kucing", value: 5 },
-  { nama: "kucing", value: 5 },
-  { nama: "kucing", value: 5 },
-  { nama: "kucing", value: 5 },
-  { nama: "seni", value: 3 }
-];
-
 renderPieChart(dummyData);

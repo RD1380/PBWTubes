@@ -47,29 +47,7 @@
     transition: opacity 0.15s;
 }
 
-.pic-thumb.hover::after {
-    opacity: 1;
-}
-
-.btn-like {
-    position: absolute;
-    left: 14px;
-    bottom: 12px;
-    z-index: 1;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    opacity: 0;
-    cursor: pointer;
-    transition: opacity 0.15s;
-}
-
-.btn-like img {
-    display: block;
-    width: 30px;
-}
-
-.pic-thumb.hover .btn-like {
+.pic-thumb:hover::after {
     opacity: 1;
 }
 

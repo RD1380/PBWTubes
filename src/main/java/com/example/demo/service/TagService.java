@@ -1,9 +1,9 @@
 package com.example.demo.service;
+
 import com.example.demo.models.Tag;
 import com.example.demo.repository.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -14,6 +14,7 @@ public class TagService {
     @Autowired
     private TagRepository tagRepository;
 
+    // ===================================================================================================================
     // Admin: Buat tag baru
     public Tag createTag(String tagName) {
         if (tagName == null || tagName.trim().isEmpty()) {
@@ -31,12 +32,14 @@ public class TagService {
         return newTag;
     }
 
+    // ===================================================================================================================
     // Admin: Hapus tag
     public void deleteTag(String idTag) {
         tagRepository.deleteById(idTag);
     }
 
-    // Admin & Form Post: Ambil semua tag terurut
+    // ===================================================================================================================
+    // Admin & Form Post: tag terurut
     public List<Tag> getAllTagsSorted(String direction) {
         return tagRepository.findAllSorted(direction);
     }
@@ -45,7 +48,7 @@ public class TagService {
         return tagRepository.findByPostId(idPost);
     }
 
-    // Data grafik penggunaan tag (limit = null) atau Top 10 tag terbesar (limit = 10)
+    // Data grafik Top 10 tag terbanyak dipakai
     public Map<String, Integer> getTagUsageStats(Integer limit) {
         return tagRepository.getTagUsageStats(limit);
     }

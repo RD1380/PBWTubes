@@ -1,13 +1,12 @@
 package com.example.demo.service;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import com.example.demo.AuthUser;
 import com.example.demo.models.Post;
 import com.example.demo.repository.PostRepository;

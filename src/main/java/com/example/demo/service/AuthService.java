@@ -1,13 +1,13 @@
 package com.example.demo.service;
+
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import com.example.demo.AuthUser;
 import com.example.demo.models.User;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.util.PasswordUtil;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.Optional;
-import java.util.UUID;
 
 @Service
 public class AuthService {
@@ -15,13 +15,18 @@ public class AuthService {
     @Autowired
     private UserRepository userRepository;
 
-    // Login menggunakan email & verifikasi hash password
-    public AuthUser authentication(String email, String rawPassword) {
-        if (email == null || email.isEmpty() || rawPassword == null || rawPassword.isEmpty()) {
-            throw new IllegalArgumentException("Email dan password wajib diisi!");
+    //============================================================================================================
+    // Login
+    public AuthUser authentication(String identifier, String rawPassword) {
+        if (identifier == null || identifier.isEmpty() || rawPassword == null || rawPassword.isEmpty()) {
+            throw new IllegalArgumentException("Email/username dan password wajib diisi!");
         }
 
-        Optional<User> userOpt = userRepository.findByEmail(email);
+        String id = identifier.trim();
+        Optional<User> userOpt = id.contains("@")
+                ? userRepository.findByEmail(id.toLowerCase())
+                : userRepository.findByUsername(id);
+
         if (userOpt.isPresent()) {
             User user = userOpt.get();
             if (PasswordUtil.verifyPassword(rawPassword, user.getPassword())) {
@@ -30,14 +35,33 @@ public class AuthService {
                         user.getEmail(),
                         user.getUsername(),
                         user.getFullname(),
-                        user.getRole()
-                );
+                        user.getRole());
             }
         }
         return null;
     }
 
-    // Registrasi user baru (return false jika email sudah terdaftar)
+    // ====================================================================================================
+    // Registrasi 
+
+    public String registerUser(String fullname, String email, String username, String rawPassword) {
+        if (fullname == null || fullname.isEmpty() || email == null || email.isEmpty()
+                || username == null || username.isEmpty() || rawPassword == null || rawPassword.isEmpty()) {
+            return "Semua field wajib diisi!";
+        }
+        if (userRepository.existsByEmail(email)) {
+            return "Email sudah terdaftar.";
+        }
+        if (userRepository.existsByUsername(username)) {
+            return "Username sudah dipakai.";
+        }
+
+        String idUser = UUID.randomUUID().toString();
+        String hashedPassword = PasswordUtil.hashPassword(rawPassword);
+        userRepository.save(new User(idUser, email, username, fullname, hashedPassword, "user"));
+        return null;
+    }
+
     public boolean registerUserBaru(String nama, String email, String rawPassword) {
         if (userRepository.existsByEmail(email)) {
             return false;

@@ -26,11 +26,13 @@ public class UserService {
         return userRepository.findById(idUser);
     }
 
+    // ===========================================================================================================
     // Admin: Search & Sort user (A-Z / Z-A)
     public List<User> searchAndSortUsers(String keyword, String sortBy, String direction) {
         return userRepository.searchAndSort(keyword, sortBy, direction);
     }
 
+    // ================================================================================================================
     // Admin: Hapus akun user beserta seluruh post & file fisiknya
     public void deleteUser(String idUser) {
         List<Post> userPosts = postRepository.findByUserId(idUser);

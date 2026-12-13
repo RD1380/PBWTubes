@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
     <title>Admin-User</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/page/admin.css">
@@ -26,6 +27,7 @@
         <div class="content">
             <header class="top">
                 <h1>Manajemen Pengguna</h1>
+                <a class="btn-logout" th:href="@{/logout}">Keluar</a>
             </header>
 
             <form method="get" th:action="@{/admin/users}">

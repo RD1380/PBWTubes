@@ -68,7 +68,6 @@ if (uploadForm) {
             showError("Ukuran gambar maksimal 2 MB.");
             return;
         }
-
         if (!captionInput || captionInput.value.trim().length === 0) {
             event.preventDefault();
             showError("Deskripsi tidak boleh kosong.");
@@ -83,15 +82,28 @@ if (uploadForm) {
         }
 
         event.preventDefault();
-        if (popup) {
-            popup.classList.add("open");
-        }
 
-        uploadForm.reset();
-        resetPreview();
-        if (charCount) {
-            charCount.textContent = "0/120";
-        }
+        fetch(uploadForm.action, { method: "POST", body: new FormData(uploadForm) })
+            .then((res) => res.text().then((text) => ({ res, text })))
+            .then(({ res, text }) => {
+                if (res.redirected || res.status === 401) {
+                    showError("Silakan login terlebih dahulu.");
+                    return;
+                }
+                if (!res.ok) {
+                    showError(text || "Gagal mengunggah gambar.");
+                    return;
+                }
+                if (popup) {
+                    popup.classList.add("open");
+                }
+                uploadForm.reset();
+                resetPreview();
+                if (charCount) {
+                    charCount.textContent = "0/120";
+                }
+            })
+            .catch(() => showError("Gagal mengunggah gambar."));
     });
 }
 
@@ -110,14 +122,12 @@ if (inpFile) {
         if (file) {
             const allowedTypes = ["image/jpeg", "image/png"];
             const maxSize = 2 * 1024 * 1024; // 2 MB
-
             if (!allowedTypes.includes(file.type)) {
                 showError("Format gambar harus JPG atau PNG.");
                 this.value = "";
                 resetPreview();
                 return;
             }
-
             if (file.size > maxSize) {
                 showError("Ukuran gambar maksimal 2 MB.");
                 this.value = "";
@@ -126,13 +136,11 @@ if (inpFile) {
             }
 
             const reader = new FileReader();
-
             reader.addEventListener("load", function () {
                 previewImage.src = this.result;
                 previewDefault.style.display = "none";
                 previewWrapper.style.display = "flex";
             });
-
             reader.readAsDataURL(file);
         } else {
             resetPreview();

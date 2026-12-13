@@ -118,3 +118,19 @@
     justify-content: center;
     text-decoration: none;
 }
+
+/* tombol keluar */
+.btn-logout {
+    margin-left: auto;
+    padding: 8px 16px;
+    border: 1px solid #c33;
+    border-radius: 8px;
+    color: #c33;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-logout:hover {
+    background: #c33;
+    color: #fff;
+}

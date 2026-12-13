@@ -26,6 +26,7 @@
         <div class="content">
             <header class="top">
                 <h1>Profil Saya</h1>
+                <a class="btn-logout" th:href="@{/logout}">Keluar</a>
             </header>
 
             <div class="profile-detail">
@@ -35,16 +36,12 @@
                 <div class="under-user">
                     <span th:text="${uploadedCount}">0</span>
                     <span>gambar diunggah</span>
-                    <span th:text="${savedCount}">0</span>
-                    <span>gambar disimpan</span>
                 </div>
             </div>
 
             <form class="tabs" method="get" th:action="@{/profile}">
                 <button type="submit" name="tab" value="uploaded" class="tab"
                     th:classappend="${tab == 'uploaded'} ? 'active'">Diunggah</button>
-                <button type="submit" name="tab" value="saved" class="tab"
-                    th:classappend="${tab == 'saved'} ? 'active'">Disimpan</button>
             </form>
 
             <div class="grid-pic">
